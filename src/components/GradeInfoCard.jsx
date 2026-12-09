@@ -1,27 +1,15 @@
-import { FaInfoCircle } from 'react-icons/fa';
-import styles from './GradeInfoCard.module.css';
 import { getCurrentSystem } from '../utils/gradingSystems';
 
 export default function GradeInfoCard() {
-    const system = getCurrentSystem();
     return (
-        <section className={styles.card}>
-            <h2 className={styles.title}><FaInfoCircle /> Ramaiah grade scale</h2>
-            <div className={styles.gradeChips}>
-                {system.gradeScale.map(({ letter, minMarks, maxMarks }) => (
-                    <div key={letter} className="grade-chip">
-                        <span className="chip-label">{letter}</span>
-                        <span className={`chip-grade ${letter.replace('+', 'plus')}`}>
-                            {minMarks}–{maxMarks}
-                        </span>
-                    </div>
-                ))}
-            </div>
-            <div className={styles.formula}>
-                <strong>Semester grade point average</strong>
-                <span>SGPA = Σ(credits × grade points) / Σ(credits)</span>
-                <span className={styles.note}>Approximate percentage = SGPA × 10</span>
-            </div>
-        </section>
+        <aside className="grade-key">
+            <h2>Grade scale</h2>
+            <table><thead><tr><th>Grade</th><th>Marks</th><th>Points</th></tr></thead>
+                <tbody>{getCurrentSystem().gradeScale.map(({ letter, minMarks, maxMarks, point }) => (
+                    <tr key={letter}><th>{letter}</th><td>{minMarks}–{maxMarks}</td><td>{point}</td></tr>
+                ))}</tbody>
+            </table>
+            <p>SGPA is the credit-weighted average of your grade points.</p>
+        </aside>
     );
 }

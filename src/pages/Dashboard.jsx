@@ -7,6 +7,8 @@ import StatsCard from '../components/StatsCard';
 import GradeInfoCard from '../components/GradeInfoCard';
 import Notification from '../components/Notification';
 import styles from '../App.module.css';
+import WorksheetHeader from '../components/WorksheetHeader';
+import { calculateSGPAFromGrades } from '../utils/sgpaLogic';
 
 const STORAGE_KEY = 'sgpa_subjects';
 
@@ -82,19 +84,15 @@ function Dashboard() {
         }
     }, [subjects, showNotification]);
 
+    const { sgpa: projection } = calculateSGPAFromGrades(subjects);
     return (
         <div className={styles.layout}>
-            <header className={styles.header} data-enter>
-                <img src="/scoreflo.png" alt="ScoreFlo" className={styles.logo} />
-                <span className={styles.college}>MADE FOR RAMAIAH STUDENTS</span>
-                <h1>Your semester,<br /><em>in your hands.</em></h1>
-                <p className={styles.subtitle}>Add your subjects, set a goal, and see the marks you need to get there.</p>
-                <a href="#subjects" className={styles.jump}>Plan your semester <span>↓</span></a>
-            </header>
-            <main className={styles.container}>
+            <WorksheetHeader title="SGPA" emphasis="worksheet." description="Enter your subjects and internal marks to plan your grades or try an exam score."
+                metric="Projected SGPA" value={subjects.some(s => s.desiredGrade) ? projection.toFixed(2) : '—'} unit="/ 10" progress={projection / 10} />
+            <main id="workspace" className={styles.container}>
                 <section className={styles.card} id="subjects">
                     <div className={styles.cardHeader}>
-                        <div><span className={styles.eyebrow}>YOUR WORKSPACE · MSRIT</span><h2 className={styles.cardTitle}>Semester subjects</h2><p className={styles.helper}>Your changes are saved on this device.</p></div>
+                        <div><h2 className={styles.cardTitle}>Subjects <small>{subjects.length}</small></h2><p className={styles.helper}>Your changes are saved on this device.</p></div>
                         <div className={styles.cardActions}>
                             <button className="btn small secondary" onClick={() => setIsImportModalOpen(true)}><FaFileImport /> Bulk import</button>
                             <button className="btn" onClick={() => setIsAddModalOpen(true)}><FaPlus /> Add subject</button>

@@ -1,9 +1,16 @@
 import { NavLink } from 'react-router-dom';
-import { FaCalculator, FaCalendarAlt } from 'react-icons/fa';
+import ThemeToggle from './ThemeToggle';
 
 export default function GlassDock() {
-    return <nav className="app-nav" aria-label="Main navigation">
-        <NavLink to="/" end><FaCalculator /> <span>Calculator</span></NavLink>
-        <NavLink to="/planner"><FaCalendarAlt /> <span>Exam planner</span></NavLink>
-    </nav>;
+    return (
+        <header className="masthead">
+            <a className="skip" href="#workspace">Skip to workspace</a>
+            <span className="app-name">ScoreFlo</span>
+            <nav aria-label="Main navigation">
+                <NavLink to="/" end>Calculator</NavLink>
+                <NavLink to="/planner">Exam planner</NavLink>
+            </nav>
+            <ThemeToggle />
+        </header>
+    );
 }

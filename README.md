@@ -13,11 +13,20 @@ Your subject list is saved in the current browser. Simulated exam scores are tem
 ## On a phone
 
 <p>
-  <img src="docs/images/mobile-calculator.png" width="275" alt="Semester subject card with three credits, 40 internal marks and an A+ target">
-  <img src="docs/images/mobile-simulator.png" width="275" alt="SEE simulator showing 80 exam marks, 80 total marks and a calculated SGPA of 9.00">
+  <img src="docs/images/mobile-calculator.png" width="260" alt="Dark SGPA worksheet with a subject card, 40 internal marks and an A+ target">
+  <img src="docs/images/mobile-simulator.png" width="260" alt="Dark SEE simulator showing 80 exam marks and a calculated SGPA of 9.00">
+  <img src="docs/images/dark-planner.png" width="260" alt="Dark exam planner with a first exam date, 6 daily study hours and a generated schedule">
 </p>
 
 The screenshots show the production build at a 390 × 844 browser viewport. In this example, Engineering Mathematics carries three credits. Its 80/100 exam score contributes 40 marks. Added to 40/50 in internals, that gives 80/100 overall, an A+ and a single-subject SGPA of 9.00.
+
+## Themes
+
+ScoreFlo opens in a dark worksheet palette. The sun/moon button in the header switches to the light paper palette, and the choice is remembered on the device. Both themes share the same layout, typography and grade colours.
+
+<p>
+  <img src="docs/images/mobile-calculator-light.png" width="260" alt="Light SGPA worksheet with the same subject card in the paper palette">
+</p>
 
 ## Ramaiah grading
 

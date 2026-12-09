@@ -7,7 +7,7 @@ export default defineConfig({
         react(),
         VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['scoreflo.png', 'favicon.ico'],
+            includeAssets: ['calculator-192.png', 'calculator-512.png'],
             workbox: {
                 // Cache all static assets
                 globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
@@ -50,8 +50,8 @@ export default defineConfig({
                 name: 'ScoreFlo - Smart SGPA Planner',
                 short_name: 'ScoreFlo',
                 description: 'AI-powered SGPA Calculator & Exam Study Planner for Engineering Students',
-                theme_color: '#8400ff',
-                background_color: '#060010',
+                theme_color: '#101412',
+                background_color: '#101412',
                 display: 'standalone',
                 orientation: 'portrait',
                 scope: '/',
@@ -59,13 +59,13 @@ export default defineConfig({
                 categories: ['education', 'utilities'],
                 icons: [
                     {
-                        src: 'scoreflo.png',
+                        src: 'calculator-192.png',
                         sizes: '192x192',
                         type: 'image/png',
                         purpose: 'any',
                     },
                     {
-                        src: 'scoreflo.png',
+                        src: 'calculator-512.png',
                         sizes: '512x512',
                         type: 'image/png',
                         purpose: 'any maskable',

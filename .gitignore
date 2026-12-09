@@ -43,6 +43,9 @@ pnpm-debug.log*
 # PWA development files (generated)
 dev-dist/
 
+# Design-check artefacts
+.taste-skill/
+
 # Test coverage
 coverage/
 

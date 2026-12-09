@@ -53,10 +53,10 @@ function ImportModal({ isOpen, onClose, onImport }) {
 
     return (
         <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && handleClose()}>
-            <div className="modal-content">
+            <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
                 <div className="modal-header">
-                    <h2><FaFileImport /> Bulk Import</h2>
-                    <button className="modal-close" onClick={handleClose}>&times;</button>
+                    <h2 id="dialog-title"><FaFileImport /> Bulk Import</h2>
+                    <button className="modal-close" aria-label="Close dialog" onClick={handleClose}>&times;</button>
                 </div>
                 <div className="modal-body">
                     <div style={{ marginBottom: '15px' }}>
@@ -78,10 +78,11 @@ function ImportModal({ isOpen, onClose, onImport }) {
                         </button>
                     </div>
                     <div className="input-group">
-                        <textarea
+                        <label htmlFor="import-text">Subjects, credits and internal marks</label>
+                        <textarea id="import-text"
                             value={text}
                             onChange={(e) => { setText(e.target.value); setPreview(null); }}
-                            placeholder="Paste subjects or scan image..."
+                            placeholder="Engineering Mathematics 3 40"
                             rows={6}
                         />
                     </div>
@@ -100,7 +101,7 @@ function ImportModal({ isOpen, onClose, onImport }) {
                     <div className={styles.actions}>
                         {!preview ? (
                             <button type="button" className="btn" onClick={handleParse} disabled={!text.trim() || isScanning}>
-                                Parse
+                                Preview subjects
                             </button>
                         ) : (
                             <button type="button" className="btn" onClick={handleImport}>
