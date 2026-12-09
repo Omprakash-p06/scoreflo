@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { FaCalendarCheck, FaClock, FaBook, FaChartLine, FaCalendarAlt } from 'react-icons/fa';
 import { generateStudySchedule } from '../utils/schedulerLogic';
 import { analyzeFeasibility } from '../utils/sgpaLogic';
-import AnimatedBackground from '../components/AnimatedBackground';
 import styles from '../App.module.css';
 
 export default function ExamPlanner() {
@@ -59,19 +58,18 @@ export default function ExamPlanner() {
 
     return (
         <div className={styles.layout}>
-            <AnimatedBackground particleCount={25} color="#8a2be2" />
 
             <div style={{ maxWidth: '900px', margin: '0 auto', padding: '30px 20px 100px', position: 'relative', zIndex: 2 }}>
                 <header style={{ marginBottom: '30px', textAlign: 'center' }}>
                     <h1 style={{ margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', color: '#fff' }}>
-                        <FaCalendarCheck style={{ color: '#8a2be2' }} /> Exam HQ
+                        <FaCalendarCheck style={{ color: '#82c76d' }} /> Exam HQ
                     </h1>
                     <p style={{ margin: '8px 0 0', color: '#888' }}>Smart Study Scheduler</p>
                 </header>
 
                 {subjects.length === 0 ? (
                     <div className={styles.card} style={{ textAlign: 'center', padding: '40px' }}>
-                        <FaBook style={{ fontSize: '3rem', color: '#8a2be2', marginBottom: '15px' }} />
+                        <FaBook style={{ fontSize: '3rem', color: '#82c76d', marginBottom: '15px' }} />
                         <h3 style={{ color: '#fff' }}>No Subjects Found</h3>
                         <p style={{ color: '#888' }}>Add subjects on the Dashboard first, then come back here.</p>
                         <Link to="/" className="btn" style={{ marginTop: '15px' }}>
@@ -83,7 +81,7 @@ export default function ExamPlanner() {
                         {/* Reality Check Section */}
                         <div className={styles.card} style={{ marginBottom: '20px' }}>
                             <h3 style={{ color: '#fff', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FaCalendarAlt style={{ color: '#8a2be2' }} /> Reality Check
+                                <FaCalendarAlt style={{ color: '#82c76d' }} /> Reality Check
                             </h3>
                             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginBottom: '15px' }}>
                                 <div style={{ flex: 1, minWidth: '180px' }}>
@@ -132,7 +130,7 @@ export default function ExamPlanner() {
                                 </div>
                                 <div style={{ flex: 1, minWidth: '150px' }}>
                                     <label style={{ display: 'block', fontSize: '0.85rem', color: '#888', marginBottom: '8px' }}>
-                                        Max Study Hours: <b style={{ color: '#8a2be2' }}>{dailyHours}h</b>
+                                        Max Study Hours: <b style={{ color: '#82c76d' }}>{dailyHours}h</b>
                                     </label>
                                     <input
                                         type="range"
@@ -140,7 +138,7 @@ export default function ExamPlanner() {
                                         max="16"
                                         value={dailyHours}
                                         onChange={(e) => setDailyHours(parseInt(e.target.value))}
-                                        style={{ width: '100%', accentColor: '#8a2be2', marginTop: '8px' }}
+                                        style={{ width: '100%', accentColor: '#82c76d', marginTop: '8px' }}
                                     />
                                 </div>
                             </div>
@@ -148,20 +146,20 @@ export default function ExamPlanner() {
                             {/* Stats Row */}
                             {examDate && (
                                 <div style={{ display: 'flex', gap: '15px', marginBottom: '15px', flexWrap: 'wrap' }}>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(138, 43, 226, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#8a2be2' }}>{daysLeft}</div>
+                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
+                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{daysLeft}</div>
                                         <div style={{ fontSize: '0.8rem', color: '#888' }}>Days Left</div>
                                     </div>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(138, 43, 226, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#8a2be2' }}>{subjects.length}</div>
+                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
+                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{subjects.length}</div>
                                         <div style={{ fontSize: '0.8rem', color: '#888' }}>Subjects</div>
                                     </div>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(138, 43, 226, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#8a2be2' }}>{totalExamDays}</div>
+                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
+                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{totalExamDays}</div>
                                         <div style={{ fontSize: '0.8rem', color: '#888' }}>Exam Duration</div>
                                     </div>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(138, 43, 226, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#8a2be2' }}>{daysLeft * dailyHours}</div>
+                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
+                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{daysLeft * dailyHours}</div>
                                         <div style={{ fontSize: '0.8rem', color: '#888' }}>Total Hours</div>
                                     </div>
                                 </div>
@@ -203,10 +201,10 @@ export default function ExamPlanner() {
                         {plan && (
                             <div style={{ marginTop: '30px' }}>
                                 <h2 style={{ color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <FaBook style={{ color: '#8a2be2' }} /> Strategic Roadmap
+                                    <FaBook style={{ color: '#82c76d' }} /> Strategic Roadmap
                                 </h2>
                                 <p style={{ color: '#888', marginBottom: '20px' }}>
-                                    Total Budget: <strong style={{ color: '#8a2be2' }}>{plan.totalAvailableHours} Hours</strong>
+                                    Total Budget: <strong style={{ color: '#82c76d' }}>{plan.totalAvailableHours} Hours</strong>
                                 </p>
 
                                 <div style={{ display: 'grid', gap: '15px' }}>

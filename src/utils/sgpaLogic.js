@@ -1,6 +1,6 @@
 /**
  * SGPA Calculation Logic
- * Supports multiple grading systems (VTU, PES, RVCE, IITs)
+ * Uses the M S Ramaiah grading system
  * Uses standard SGPA formula: SGPA = Σ(Credits × GradePoints) / Σ(Credits)
  */
 
@@ -29,10 +29,12 @@ export function getPassingGrades() {
  * CIE: out of 50, SEE: 100 marks scaled to 50
  */
 export function calculateTotal(internals, see, credits) {
+    const internalMarks = Number(internals) || 0;
+    const seeMarks = Number(see) || 0;
     if (credits === 1) {
-        return internals + see;
+        return internalMarks + seeMarks;
     }
-    return internals + Math.round(see / 2);
+    return internalMarks + Math.round(seeMarks / 2);
 }
 
 /**
@@ -73,16 +75,10 @@ export function getPointFromGrade(letter) {
 }
 
 /**
- * Check if subject passes MSRIT/VTU criteria
+ * Check if subject passes MSRIT criteria
  * CIE >= 20/50, SEE >= 35/100, Total >= 40/100
  */
 export function checkPassCriteria(internals, seeMarks, credits) {
-    const system = getCurrentSystem();
-    const isVTUType = system.id === 'MSRIT' || system.id.includes('VTU');
-
-    if (!isVTUType) {
-        return { passed: true, reason: null };
-    }
 
     // CIE check
     if (internals < 20) {
@@ -185,12 +181,8 @@ export function getRequiredSEE(internals, credits, targetGrade) {
         requiredSEE = (minMarks - internals) * 2;
     }
 
-    // MSRIT/VTU requires minimum SEE of 35/100
-    const isVTUType = system.id === 'MSRIT' || system.id.includes('VTU');
-    if (isVTUType) {
-        const seeMin = credits === 1 ? 18 : 35;
-        if (requiredSEE < seeMin) requiredSEE = seeMin;
-    }
+    const seeMin = credits === 1 ? 18 : 35;
+    if (requiredSEE < seeMin) requiredSEE = seeMin;
 
     const achievable = requiredSEE <= maxSEE && requiredSEE >= 0;
     requiredSEE = Math.max(0, Math.min(requiredSEE, maxSEE));

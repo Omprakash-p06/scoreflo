@@ -25,7 +25,7 @@ function AddSubjectModal({ isOpen, onClose, onAdd }) {
     };
 
     const isValid = () => {
-        return name.trim() && credits && !isNaN(parseInt(internalMarks));
+        return name.trim() && credits && internalMarks !== '' && Number.isInteger(Number(internalMarks)) && Number(internalMarks) >= 0 && Number(internalMarks) <= 50;
     };
 
     const handleSubmit = (closeAfter = true) => {
@@ -117,6 +117,8 @@ function AddSubjectModal({ isOpen, onClose, onAdd }) {
                         <input
                             id="internalMarks"
                             type="number"
+                            inputMode="numeric"
+                            enterKeyHint="done"
                             min="0"
                             max="50"
                             value={internalMarks}
