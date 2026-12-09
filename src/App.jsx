@@ -2,7 +2,7 @@
  * ScoreFlo App - Main Router Configuration
  * @description Routes for Dashboard and Exam Planner pages
  */
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import Dashboard from './pages/Dashboard';
 import ExamPlanner from './pages/ExamPlanner';
@@ -16,11 +16,12 @@ import InstallPrompt from './components/InstallPrompt';
 function App() {
     return (
         <BrowserRouter>
+            <GlassDock />
             <Routes>
                 <Route path="/" element={<Dashboard />} />
+                <Route path="/index.html" element={<Navigate to="/" replace />} />
                 <Route path="/planner" element={<ExamPlanner />} />
             </Routes>
-            <GlassDock />
             <InstallPrompt />
         </BrowserRouter>
     );

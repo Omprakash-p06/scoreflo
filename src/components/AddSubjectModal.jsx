@@ -73,13 +73,13 @@ function AddSubjectModal({ isOpen, onClose, onAdd }) {
 
     return (
         <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-            <div className="modal-content">
+            <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
                 <div className="modal-header">
-                    <h2>
+                    <h2 id="dialog-title">
                         <FaPlusCircle />
                         Add New Subject
                     </h2>
-                    <button className="modal-close" onClick={onClose}>
+                    <button className="modal-close" aria-label="Close dialog" onClick={onClose}>
                         &times;
                     </button>
                 </div>

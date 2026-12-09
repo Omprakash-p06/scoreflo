@@ -4,6 +4,7 @@ import { FaCalendarCheck, FaClock, FaBook, FaChartLine, FaCalendarAlt } from 're
 import { generateStudySchedule } from '../utils/schedulerLogic';
 import { analyzeFeasibility } from '../utils/sgpaLogic';
 import styles from '../App.module.css';
+import WorksheetHeader from '../components/WorksheetHeader';
 
 export default function ExamPlanner() {
     const [subjects, setSubjects] = useState([]);
@@ -59,190 +60,35 @@ export default function ExamPlanner() {
     return (
         <div className={styles.layout}>
 
-            <div style={{ maxWidth: '900px', margin: '0 auto', padding: '30px 20px 100px', position: 'relative', zIndex: 2 }}>
-                <header style={{ marginBottom: '30px', textAlign: 'center' }}>
-                    <h1 style={{ margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', color: '#fff' }}>
-                        <FaCalendarCheck style={{ color: '#82c76d' }} /> Exam HQ
-                    </h1>
-                    <p style={{ margin: '8px 0 0', color: '#888' }}>Smart Study Scheduler</p>
-                </header>
-
-                {subjects.length === 0 ? (
-                    <div className={styles.card} style={{ textAlign: 'center', padding: '40px' }}>
-                        <FaBook style={{ fontSize: '3rem', color: '#82c76d', marginBottom: '15px' }} />
-                        <h3 style={{ color: '#fff' }}>No Subjects Found</h3>
-                        <p style={{ color: '#888' }}>Add subjects on the Dashboard first, then come back here.</p>
-                        <Link to="/" className="btn" style={{ marginTop: '15px' }}>
-                            Go to Dashboard
-                        </Link>
-                    </div>
-                ) : (
-                    <>
-                        {/* Reality Check Section */}
-                        <div className={styles.card} style={{ marginBottom: '20px' }}>
-                            <h3 style={{ color: '#fff', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FaCalendarAlt style={{ color: '#82c76d' }} /> Reality Check
-                            </h3>
-                            <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginBottom: '15px' }}>
-                                <div style={{ flex: 1, minWidth: '180px' }}>
-                                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#888', marginBottom: '8px' }}>
-                                        First Exam Date
-                                    </label>
-                                    <input
-                                        type="date"
-                                        value={examDate}
-                                        onChange={(e) => setExamDate(e.target.value)}
-                                        style={{
-                                            width: '100%',
-                                            padding: '12px',
-                                            borderRadius: '8px',
-                                            border: '1px solid #333',
-                                            background: '#1a1a1a',
-                                            color: 'white',
-                                            fontSize: '1rem'
-                                        }}
-                                    />
-                                </div>
-                                <div style={{ flex: 1, minWidth: '150px' }}>
-                                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#888', marginBottom: '8px' }}>
-                                        Gap Between Exams
-                                    </label>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <input
-                                            type="number"
-                                            value={gapDays}
-                                            onChange={(e) => setGapDays(Math.max(0, Math.min(10, Number(e.target.value))))}
-                                            min="0"
-                                            max="10"
-                                            style={{
-                                                width: '80px',
-                                                padding: '12px',
-                                                borderRadius: '8px',
-                                                border: '1px solid #333',
-                                                background: '#1a1a1a',
-                                                color: 'white',
-                                                fontSize: '1rem',
-                                                textAlign: 'center'
-                                            }}
-                                        />
-                                        <span style={{ color: '#888' }}>days</span>
-                                    </div>
-                                </div>
-                                <div style={{ flex: 1, minWidth: '150px' }}>
-                                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#888', marginBottom: '8px' }}>
-                                        Max Study Hours: <b style={{ color: '#82c76d' }}>{dailyHours}h</b>
-                                    </label>
-                                    <input
-                                        type="range"
-                                        min="1"
-                                        max="16"
-                                        value={dailyHours}
-                                        onChange={(e) => setDailyHours(parseInt(e.target.value))}
-                                        style={{ width: '100%', accentColor: '#82c76d', marginTop: '8px' }}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Stats Row */}
-                            {examDate && (
-                                <div style={{ display: 'flex', gap: '15px', marginBottom: '15px', flexWrap: 'wrap' }}>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{daysLeft}</div>
-                                        <div style={{ fontSize: '0.8rem', color: '#888' }}>Days Left</div>
-                                    </div>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{subjects.length}</div>
-                                        <div style={{ fontSize: '0.8rem', color: '#888' }}>Subjects</div>
-                                    </div>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{totalExamDays}</div>
-                                        <div style={{ fontSize: '0.8rem', color: '#888' }}>Exam Duration</div>
-                                    </div>
-                                    <div style={{ flex: 1, minWidth: '120px', padding: '12px', background: 'rgba(130, 199, 109, 0.1)', borderRadius: '8px', textAlign: 'center' }}>
-                                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#82c76d' }}>{daysLeft * dailyHours}</div>
-                                        <div style={{ fontSize: '0.8rem', color: '#888' }}>Total Hours</div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Feasibility Status */}
-                            {analysis && (
-                                <div style={{
-                                    backgroundColor: `${analysis.color}20`,
-                                    border: `1px solid ${analysis.color}`,
-                                    color: analysis.color,
-                                    padding: '12px',
-                                    borderRadius: '8px',
-                                    textAlign: 'center',
-                                    fontSize: '1rem'
-                                }}>
-                                    <strong>{analysis.status}</strong>: {analysis.message}
-                                </div>
-                            )}
+            <WorksheetHeader title="Exam" emphasis="planner." description="Choose your first exam date and daily study time to divide the available hours between subjects."
+                metric="Until first exam" value={examDate ? Math.max(0, daysLeft) : '—'} unit="days" />
+            <main id="workspace" className="planner-workspace">
+                {!subjects.length ? <section className={styles.card}>
+                    <h2>Your study schedule</h2><p>Add your semester subjects to start allocating study time.</p>
+                    <Link className="btn" to="/">Add subjects</Link>
+                </section> : <>
+                    <section className={styles.card}>
+                        <h2>Exam dates &amp; hours</h2>
+                        <div className="plan-fields">
+                            <label>First exam date<input type="date" value={examDate} onChange={e => { setExamDate(e.target.value); setPlan(null); }} /></label>
+                            <label>Days between exams<input type="number" min="0" max="10" value={gapDays} onChange={e => setGapDays(Math.max(0, Math.min(10, Number(e.target.value))))} /></label>
+                            <label>Daily study time · {dailyHours}h<input type="range" min="1" max="16" value={dailyHours} onChange={e => { setDailyHours(Number(e.target.value)); setPlan(null); }} /></label>
                         </div>
-
-                        {/* Generate Button */}
-                        <div className={styles.card}>
-                            <button
-                                onClick={handleGenerate}
-                                className="btn"
-                                disabled={!examDate || daysLeft <= 0}
-                                style={{ width: '100%', padding: '15px', fontSize: '1.1rem' }}
-                            >
-                                <FaChartLine /> Generate Optimized Strategy
-                            </button>
-                            {!examDate && (
-                                <p style={{ color: '#888', textAlign: 'center', marginTop: '10px', marginBottom: 0 }}>
-                                    Select an exam date to generate your study plan
-                                </p>
-                            )}
-                        </div>
-
-                        {plan && (
-                            <div style={{ marginTop: '30px' }}>
-                                <h2 style={{ color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <FaBook style={{ color: '#82c76d' }} /> Strategic Roadmap
-                                </h2>
-                                <p style={{ color: '#888', marginBottom: '20px' }}>
-                                    Total Budget: <strong style={{ color: '#82c76d' }}>{plan.totalAvailableHours} Hours</strong>
-                                </p>
-
-                                <div style={{ display: 'grid', gap: '15px' }}>
-                                    {plan.schedule.map((item, index) => (
-                                        <div
-                                            key={item.id || index}
-                                            className={styles.card}
-                                            style={{
-                                                borderLeft: `5px solid ${item.color}`,
-                                                transition: 'transform 0.2s ease',
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                                                <h3 style={{ margin: 0, color: '#fff' }}>{item.name}</h3>
-                                                <span style={{
-                                                    fontSize: '1.4em',
-                                                    fontWeight: 'bold',
-                                                    color: item.color,
-                                                    background: `${item.color}20`,
-                                                    padding: '5px 15px',
-                                                    borderRadius: '20px'
-                                                }}>
-                                                    {item.hoursPerDay} hrs/day
-                                                </span>
-                                            </div>
-                                            <div style={{ fontSize: '0.9em', color: '#666', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-                                                <span>📚 Total: <strong style={{ color: '#aaa' }}>{item.allocatedHours} hours</strong></span>
-                                                <span>⭐ Credits: <strong style={{ color: '#aaa' }}>{item.credits}</strong></span>
-                                                <span>📊 Internals: <strong style={{ color: '#aaa' }}>{item.internalMarks}/50</strong></span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </>
-                )}
-            </div>
+                        {examDate && <div className="plan-summary">
+                            <p>{subjects.length} subject{subjects.length === 1 ? '' : 's'} · {totalExamDays} exam day{totalExamDays === 1 ? '' : 's'} · {Math.max(0, daysLeft) * dailyHours} available study hours</p>
+                            {analysis && <p><strong>{analysis.status}</strong> · {analysis.message}</p>}
+                        </div>}
+                        <button className="btn" disabled={!examDate || daysLeft <= 0} onClick={handleGenerate}>Generate study schedule</button>
+                    </section>
+                    {plan && <section className={styles.card} key={JSON.stringify(plan)}>
+                        <h2>Study schedule</h2><p>{plan.totalAvailableHours} hours available</p>
+                        {plan.schedule.map(item => <article className="allocation" key={item.id}>
+                            <h3>{item.name}</h3><strong>{item.hoursPerDay} h/day</strong>
+                            <p>{item.allocatedHours} hours total · {item.credits} credits · {item.internalMarks}/50 internals</p>
+                        </article>)}
+                    </section>}
+                </>}
+            </main>
         </div>
     );
 }

@@ -1,9 +1,9 @@
-import { FaCopy, FaTrash } from 'react-icons/fa';
+import { FaCopy, FaTrash, FaBookOpen } from 'react-icons/fa';
 import { allGrades } from '../utils/sgpaLogic';
 import styles from './SubjectTable.module.css';
 
 export default function SubjectTable({ subjects, onUpdate, onDelete, onDuplicate }) {
-    if (!subjects.length) return <div className={styles.emptyState}>Your semester starts here. Add a subject to plan your grades.</div>;
+    if (!subjects.length) return <div className={styles.emptyState}><FaBookOpen aria-hidden="true" /><strong>No subjects yet</strong><span>Add your first subject or import a list.</span></div>;
 
     return <div className={styles.subjectList}>
         {subjects.map((subject, index) => <article className={styles.subject} key={subject.id}>

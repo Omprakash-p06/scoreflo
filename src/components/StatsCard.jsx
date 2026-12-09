@@ -265,7 +265,7 @@ function StatsCard({ subjects, onUpdate }) {
                         <div className={styles.sgpaHeader}>
                             <FaEquals />
                             <span>Calculated SGPA:</span>
-                            <strong style={{ color: 'var(--accent)' }}>{sgpaFromSEE.toFixed(2)}</strong>
+                            <strong key={sgpaFromSEE} style={{ color: 'var(--accent)' }}>{sgpaFromSEE.toFixed(2)}</strong>
                         </div>
                     </div>
                 </div>
