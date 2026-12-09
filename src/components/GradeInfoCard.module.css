@@ -1,15 +1,15 @@
 .card {
-    background: rgba(10, 0, 20, 0.8);
+    background: rgba(16, 38, 32, 0.8);
     backdrop-filter: blur(20px);
     border-radius: var(--radius);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 60px rgba(132, 0, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 60px rgba(130, 199, 109, 0.1);
     padding: 24px;
     border: 1px solid var(--border);
     transition: all 0.3s ease;
 }
 
 .card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 80px rgba(132, 0, 255, 0.15);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 80px rgba(130, 199, 109, 0.15);
 }
 
 .title {
@@ -23,7 +23,7 @@
 }
 
 .title svg {
-    filter: drop-shadow(0 0 6px rgba(132, 0, 255, 0.4));
+    filter: drop-shadow(0 0 6px rgba(130, 199, 109, 0.4));
 }
 
 .gradeChips {
@@ -34,7 +34,7 @@
 }
 
 .formula {
-    background: rgba(132, 0, 255, 0.1);
+    background: rgba(130, 199, 109, 0.1);
     padding: 16px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);

@@ -41,7 +41,7 @@
 }
 
 .sgpaResult {
-    background: rgba(132, 0, 255, 0.1);
+    background: rgba(130, 199, 109, 0.1);
     border-radius: var(--radius-sm);
     padding: 18px;
     margin-top: 20px;
@@ -87,7 +87,7 @@
 .suggestions {
     margin-top: 20px;
     padding: 20px;
-    background: rgba(132, 0, 255, 0.08);
+    background: rgba(130, 199, 109, 0.08);
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
 }
@@ -102,7 +102,7 @@
 }
 
 .suggestionHeader svg {
-    filter: drop-shadow(0 0 6px rgba(132, 0, 255, 0.4));
+    filter: drop-shadow(0 0 6px rgba(130, 199, 109, 0.4));
 }
 
 .gradeChips {
@@ -150,7 +150,7 @@
 
 .marksTable th,
 .seeTable th {
-    background: rgba(132, 0, 255, 0.15);
+    background: rgba(130, 199, 109, 0.15);
     color: var(--primary-light);
     font-weight: 600;
     text-transform: uppercase;
@@ -160,7 +160,7 @@
 
 .marksTable tbody tr:hover,
 .seeTable tbody tr:hover {
-    background: rgba(132, 0, 255, 0.05);
+    background: rgba(130, 199, 109, 0.05);
 }
 
 .notAchievable {
@@ -183,7 +183,7 @@
 .seeInput:focus {
     border-color: var(--primary);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(132, 0, 255, 0.2);
+    box-shadow: 0 0 0 3px rgba(130, 199, 109, 0.2);
     background: rgba(255, 255, 255, 0.08);
 }
 
@@ -200,4 +200,4 @@
     .buttonGroup button {
         width: 100%;
     }
-}
+}.seeList{display:grid;gap:10px}.seeRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:#0b201a;border:1px solid #31534b;border-radius:12px}.seeRow strong,.seeRow small{display:block}.seeRow small{color:#a7c1b7;margin-top:5px}.seeRow label{display:grid;gap:5px;color:#b9d0c5;font-size:.8rem;min-width:120px}.seeRow input{width:120px;min-height:48px;font-size:16px}.marksResults{overflow-x:auto}@media(max-width:480px){.seeRow{align-items:stretch;flex-direction:column}.seeRow label,.seeRow input{width:100%}}

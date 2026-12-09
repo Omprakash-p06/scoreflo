@@ -34,6 +34,7 @@ function StatsCard({ subjects, onUpdate }) {
     const handleSEEChange = (subjectId, value) => {
         const subject = subjects.find(s => s.id === subjectId);
         const maxSee = subject?.credits === 1 ? 50 : 100;
+        if (value === '') { setSeeMarks(prev => ({ ...prev, [subjectId]: '' })); return; }
         let v = parseInt(value) || 0;
         if (v < 0) v = 0;
         if (v > maxSee) v = maxSee;
@@ -60,9 +61,9 @@ function StatsCard({ subjects, onUpdate }) {
     // Grade suggestions
     const suggestions = useMemo(() => {
         const target = parseFloat(desiredSGPA);
-        if (isNaN(target) || subjects.length === 0) return [];
+        if (!showSuggestions || isNaN(target) || subjects.length === 0) return [];
         return suggestGradeCombinations(subjects, target);
-    }, [subjects, desiredSGPA]);
+    }, [subjects, desiredSGPA, showSuggestions]);
 
     // SGPA from desired grades
     const { sgpa: sgpaFromGrades, breakdown } = useMemo(() => {
@@ -73,7 +74,7 @@ function StatsCard({ subjects, onUpdate }) {
     const sgpaFromSEE = useMemo(() => {
         const subjectsWithSEE = subjects.map(s => ({
             ...s,
-            seeMarks: seeMarks[s.id] ?? 0
+            seeMarks: Number(seeMarks[s.id]) || 0
         }));
         return calculateSGPAFromSEE(subjectsWithSEE);
     }, [subjects, seeMarks]);
@@ -249,43 +250,16 @@ function StatsCard({ subjects, onUpdate }) {
                         Enter your expected SEE marks for each subject to calculate your final SGPA.
                     </p>
 
-                    <table className={styles.seeTable}>
-                        <thead>
-                            <tr>
-                                <th>Subject</th>
-                                <th>Credits</th>
-                                <th>Internals</th>
-                                <th>SEE Marks</th>
-                                <th>Total (100)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {subjects.map(subject => {
-                                const maxSee = subject.credits === 1 ? 50 : 100;
-                                const see = seeMarks[subject.id] ?? 0;
-                                const total = calculateTotal(subject.internalMarks, see, subject.credits);
-                                return (
-                                    <tr key={subject.id}>
-                                        <td>{subject.name}</td>
-                                        <td>{subject.credits}</td>
-                                        <td>{subject.internalMarks}/50</td>
-                                        <td>
-                                            <input
-                                                type="number"
-                                                min="0"
-                                                max={maxSee}
-                                                value={seeMarks[subject.id] ?? ''}
-                                                onChange={(e) => handleSEEChange(subject.id, e.target.value)}
-                                                placeholder={`/${maxSee}`}
-                                                className={styles.seeInput}
-                                            />
-                                        </td>
-                                        <td>{total}</td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                    <div className={styles.seeList}>
+                        {subjects.map(subject => {
+                            const maxSee = subject.credits === 1 ? 50 : 100;
+                            const total = calculateTotal(Number(subject.internalMarks) || 0, Number(seeMarks[subject.id]) || 0, subject.credits);
+                            return <div className={styles.seeRow} key={subject.id}>
+                                <div><strong>{subject.name}</strong><small>{subject.credits} credits · Internal {subject.internalMarks}/50 · Total {total}/100</small></div>
+                                <label>SEE / {maxSee}<input type="number" inputMode="numeric" min="0" max={maxSee} value={seeMarks[subject.id] ?? ''} onChange={e => handleSEEChange(subject.id, e.target.value)} placeholder="Enter marks" className={styles.seeInput} /></label>
+                            </div>;
+                        })}
+                    </div>
 
                     <div className={styles.sgpaResult}>
                         <div className={styles.sgpaHeader}>

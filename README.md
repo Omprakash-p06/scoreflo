@@ -1,128 +1,46 @@
-# 🎓 ScoreFlo - Smart SGPA Calculator
+# ScoreFlo
 
-A smart, interactive web tool to plan your semester, simulate results, and achieve your desired SGPA.  
-Built for engineering students with a stunning glassmorphism design and animated UI!
+A semester grade planner for students at M S Ramaiah Institute of Technology. Enter your internal marks and credits to see what you need on the semester-end exam (SEE), or try an exam score to see how it changes your SGPA.
 
-![React](https://img.shields.io/badge/React-18-blue?logo=react) ![Vite](https://img.shields.io/badge/Vite-6-purple?logo=vite) ![PWA](https://img.shields.io/badge/PWA-Ready-green?logo=pwa)
+## Plan a semester
 
----
+1. Choose **Add subject** and enter the subject name, credits, and internal marks out of 50. Choose a target grade if you have one. Use **Add & Next** to enter several subjects in one sitting.
+2. In **Grade Planner**, choose **Required SEE** to see the exam marks needed for each target grade. **Suggest Grades** shows possible combinations near your desired SGPA.
+3. In **SEE Simulator**, enter an expected exam mark for each subject. The total and credit-weighted SGPA update as you type.
 
-## ✨ Features
+Your subject list is saved in the current browser. Simulated exam scores are temporary. **Exam planner** uses the same subjects to estimate study time from your first exam date and daily study hours.
 
-### 📊 SGPA Calculator
-- **Subject Management**: Add, edit, duplicate, and delete subjects
-- **Grade Planner**: Enter your desired SGPA and get all possible grade combinations
-- **SEE Simulator**: Input expected marks and calculate your final SGPA
-- **Auto-Save**: Data persists in localStorage
+## On a phone
 
-### 📅 Exam HQ
-- **Reality Check**: Set exam date and gap between exams
-- **Smart Scheduler**: Get study hour allocations based on credits and internals
-- **Feasibility Analysis**: See if your study plan is realistic
+<p>
+  <img src="docs/images/mobile-calculator.png" width="275" alt="Semester subject card with three credits, 40 internal marks and an A+ target">
+  <img src="docs/images/mobile-simulator.png" width="275" alt="SEE simulator showing 80 exam marks, 80 total marks and a calculated SGPA of 9.00">
+</p>
 
-### 🎨 Premium UI
-- **Glassmorphism Design**: Fluid glass panels with backdrop blur
-- **Animated Background**: Floating purple particles
-- **Glass Dock**: macOS-style navigation dock
-- **PWA Support**: Install on Android/iOS, works offline
+The screenshots show the production build at a 390 × 844 browser viewport. In this example, Engineering Mathematics carries three credits. Its 80/100 exam score contributes 40 marks. Added to 40/50 in internals, that gives 80/100 overall, an A+ and a single-subject SGPA of 9.00.
 
----
+## Ramaiah grading
 
-## 🎓 Grading Systems
+SGPA is the sum of each subject’s credits multiplied by its grade points, divided by the total credits counted. One-credit subjects take SEE marks out of 50 directly. For other subjects, the simulator divides the SEE score out of 100 by two and rounds to the nearest whole mark.
 
-### Currently Supported: VTU (M S Ramaiah Institute of Technology)
+| Total marks | Grade | Points |
+| --- | --- | ---: |
+| 90–100 | O | 10 |
+| 80–89 | A+ | 9 |
+| 70–79 | A | 8 |
+| 60–69 | B+ | 7 |
+| 55–59 | B | 6 |
+| 50–54 | C | 5 |
+| 40–49 | P | 4 |
+| 0–39 | F | 0 |
 
-| Grade | Marks Range | Grade Points |
-|-------|-------------|--------------|
-| O     | 90-100      | 10           |
-| A+    | 80-89       | 9            |
-| A     | 70-79       | 8            |
-| B+    | 60-69       | 7            |
-| B     | 50-59       | 6            |
-| C     | 45-49       | 5            |
-| P     | 40-44       | 4            |
-| F     | <40         | 0            |
+## Local development
 
-**SGPA Formula**: `SGPA = Σ(Grade Points × Credits) / Σ(Credits)`
+Use Node.js 22 and npm. From the repository root, run the following commands to install dependencies and start Vite.
 
-> 🔜 **Coming Soon**: Settings panel to choose from multiple grading systems (Anna University, Mumbai University, JNTU, etc.)
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 18 + Vite 6
-- **Styling**: CSS Modules + Glassmorphism
-- **Routing**: React Router DOM
-- **Icons**: React Icons
-- **PWA**: Vite PWA Plugin + Workbox
-- **Deployment**: Netlify
-
----
-
-## 🚀 Local Development
-
-```bash
-# Clone the repository
-git clone https://github.com/Omprakash-p06/sgpa-calculator.git
-cd sgpa-calculator
-
-# Install dependencies
-npm install
-
-# Start development server
+```sh
+npm ci
 npm run dev
-
-# Build for production
-npm run build
 ```
 
----
-
-## 📁 Project Structure
-
-```
-scoreflo/
-├── src/
-│   ├── components/
-│   │   ├── AnimatedBackground.jsx  # CSS particle background
-│   │   ├── GlassDock.jsx           # Navigation dock
-│   │   ├── InstallPrompt.jsx       # PWA install banner
-│   │   ├── MagicCard.jsx           # Card with effects
-│   │   ├── SubjectTable.jsx        # Subject data table
-│   │   ├── StatsCard.jsx           # SGPA calculator
-│   │   └── ...
-│   ├── pages/
-│   │   ├── Dashboard.jsx           # Main SGPA page
-│   │   └── ExamPlanner.jsx         # Exam HQ page
-│   ├── utils/
-│   │   ├── sgpaLogic.js            # SGPA calculations
-│   │   └── schedulerLogic.js       # Study scheduler
-│   ├── App.jsx
-│   └── index.css
-├── netlify.toml
-├── vite.config.js
-└── package.json
-```
-
----
-
-## 🙋‍♂️ Contributing
-
-Pull requests are welcome! For major changes, please open an issue first.
-
-### Planned Features:
-- [ ] Settings panel with grading system selection
-- [ ] More university grading systems
-- [ ] Export/Import data as JSON
-- [ ] Dark/Light theme toggle
-
----
-
-## ⭐ Show Your Support
-
-If this helped you plan your semester, give it a ⭐ on [GitHub](https://github.com/Omprakash-p06/sgpa-calculator)!
-
----
-
-Made with 💜 for engineering students | M S Ramaiah Institute of Technology
+To check the production version, run `npm run build` and then `npm run preview`. The build writes the React app and its service worker to `dist/`.

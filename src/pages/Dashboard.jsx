@@ -1,37 +1,23 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { FaPlus, FaFileImport, FaInfoCircle } from 'react-icons/fa';
+import { useState, useEffect, useCallback } from 'react';
+import { FaPlus, FaFileImport } from 'react-icons/fa';
 import SubjectTable from '../components/SubjectTable';
 import AddSubjectModal from '../components/AddSubjectModal';
 import ImportModal from '../components/ImportModal';
 import StatsCard from '../components/StatsCard';
 import GradeInfoCard from '../components/GradeInfoCard';
 import Notification from '../components/Notification';
-import AnimatedBackground from '../components/AnimatedBackground';
-import MagicCard from '../components/MagicCard';
-import GlobalSpotlight from '../components/GlobalSpotlight';
 import styles from '../App.module.css';
 
 const STORAGE_KEY = 'sgpa_subjects';
 
 function Dashboard() {
-    const [subjects, setSubjects] = useState([]);
+    const [subjects, setSubjects] = useState(() => {
+        try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(saved) ? saved : []; }
+        catch { return []; }
+    });
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [isImportModalOpen, setIsImportModalOpen] = useState(false);
     const [notification, setNotification] = useState(null);
-    const containerRef = useRef(null);
-
-    // Load subjects from localStorage
-    useEffect(() => {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            try {
-                setSubjects(JSON.parse(saved));
-            } catch (e) {
-                console.error('Failed to parse saved subjects:', e);
-            }
-        }
-    }, []);
-
     // Save subjects to localStorage whenever they change
     useEffect(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects));
@@ -98,98 +84,32 @@ function Dashboard() {
 
     return (
         <div className={styles.layout}>
-            <AnimatedBackground particleCount={25} color="#8a2be2" />
-
-            <GlobalSpotlight
-                containerRef={containerRef}
-                cardSelector=".magic-card"
-                spotlightRadius={350}
-            />
-
-            <header className={styles.header}>
-                <div className={styles.title}>
-                    <div style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        backdropFilter: 'blur(12px) saturate(1.8) brightness(1.1)',
-                        WebkitBackdropFilter: 'blur(12px) saturate(1.8) brightness(1.1)',
-                        borderRadius: '16px',
-                        padding: '12px 20px',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        boxShadow: `
-                            inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-                            inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
-                            0 8px 32px 0 rgba(138, 43, 226, 0.15)
-                        `
-                    }}>
-                        <img
-                            src="/scoreflo.png"
-                            alt="ScoreFlo"
-                            style={{
-                                height: '180px',
-                                filter: 'brightness(1.3) saturate(1.2) drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))'
-                            }}
-                        />
-                    </div>
-                </div>
-                <p className={styles.subtitle}>
-                    Plan your semester, simulate results, and hit your target SGPA.
-                </p>
+            <header className={styles.header} data-enter>
+                <img src="/scoreflo.png" alt="ScoreFlo" className={styles.logo} />
+                <span className={styles.college}>MADE FOR RAMAIAH STUDENTS</span>
+                <h1>Your semester,<br /><em>in your hands.</em></h1>
+                <p className={styles.subtitle}>Add your subjects, set a goal, and see the marks you need to get there.</p>
+                <a href="#subjects" className={styles.jump}>Plan your semester <span>↓</span></a>
             </header>
-
-            <main className={styles.container} ref={containerRef}>
-                <MagicCard
-                    className={styles.card}
-                    enableTilt={false}
-                    enableMagnetism={true}
-                    enableParticles={true}
-                    clickEffect={true}
-                >
+            <main className={styles.container}>
+                <section className={styles.card} id="subjects">
                     <div className={styles.cardHeader}>
-                        <h2 className={styles.cardTitle}>
-                            <FaInfoCircle />
-                            My Semester Subjects
-                        </h2>
+                        <div><span className={styles.eyebrow}>YOUR WORKSPACE · MSRIT</span><h2 className={styles.cardTitle}>Semester subjects</h2><p className={styles.helper}>Your changes are saved on this device.</p></div>
                         <div className={styles.cardActions}>
-                            <button className="btn small secondary" onClick={addEmptyRow}>
-                                <FaPlus /> Add Empty Row
-                            </button>
-                            <button className="btn small secondary" onClick={() => setIsImportModalOpen(true)}>
-                                <FaFileImport /> Bulk Import
-                            </button>
-                            <button className="btn" onClick={() => setIsAddModalOpen(true)}>
-                                <FaPlus /> Add Subject
-                            </button>
+                            <button className="btn small secondary" onClick={() => setIsImportModalOpen(true)}><FaFileImport /> Bulk import</button>
+                            <button className="btn" onClick={() => setIsAddModalOpen(true)}><FaPlus /> Add subject</button>
                         </div>
                     </div>
-
-                    <SubjectTable
-                        subjects={subjects}
-                        onUpdate={updateSubject}
-                        onDelete={deleteSubject}
-                        onDuplicate={duplicateSubject}
-                    />
-
+                    <SubjectTable subjects={subjects} onUpdate={updateSubject} onDelete={deleteSubject} onDuplicate={duplicateSubject} />
+                    {subjects.length > 0 && <button className={`btn secondary ${styles.addRow}`} onClick={addEmptyRow}><FaPlus /> Add another subject</button>}
                     <StatsCard subjects={subjects} onUpdate={updateSubject} />
-                </MagicCard>
-
+                </section>
                 <GradeInfoCard />
             </main>
-
-            <AddSubjectModal
-                isOpen={isAddModalOpen}
-                onClose={() => setIsAddModalOpen(false)}
-                onAdd={addSubject}
-            />
-
-            <ImportModal
-                isOpen={isImportModalOpen}
-                onClose={() => setIsImportModalOpen(false)}
-                onImport={addSubjects}
-            />
-
+            <AddSubjectModal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} onAdd={addSubject} />
+            <ImportModal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} onImport={addSubjects} />
             <Notification notification={notification} />
         </div>
     );
 }
-
 export default Dashboard;
